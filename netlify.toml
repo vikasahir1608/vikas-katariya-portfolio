@@ -1,0 +1,4 @@
+[[redirects]]
+  from = "/*"
+  to = "/vikas_portfolio.html"
+  status = 200
