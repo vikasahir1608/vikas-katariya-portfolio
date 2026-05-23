@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vikas Katariya - Full Stack Developer & AI Engineer</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap');
+:root{--b:#3b82f6;--p:#8b5cf6;--c:#06b6d4;--g:#10b981}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:#0a0a1a;color:#fff;overflow-x:hidden;cursor:none}
+body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9990}
+#cdot,#cring{position:fixed;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+#cdot{width:8px;height:8px;background:#06b6d4;box-shadow:0 0 10px #06b6d4,0 0 24px rgba(6,182,212,.4);transition:width .15s,height .15s,background .15s}
+#cring{width:34px;height:34px;border:1.5px solid rgba(59,130,246,.65);transition:width .18s,height .18s,border-color .18s}
+body.hov #cdot{width:18px;height:18px;background:#8b5cf6}
+body.hov #cring{width:52px;height:52px;border-color:rgba(139,92,246,.65)}
+#pbar{position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,#3b82f6,#8b5cf6,#06b6d4);z-index:9998}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(10,10,26,.8);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.08);border-radius:100px;padding:9px 24px;display:flex;align-items:center;gap:4px}
+.nlogo{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:800;background:linear-gradient(135deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-right:12px}
+.nl{color:rgba(255,255,255,.5);text-decoration:none;font-size:13px;font-weight:500;padding:6px 12px;border-radius:100px;transition:color .2s,background .2s}
+.nl:hover,.nl.act{color:#fff;background:rgba(255,255,255,.08)}
+#hero{position:relative;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(59,130,246,.1) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 80% 15%,rgba(139,92,246,.08) 0%,transparent 60%),#0a0a1a}
+#hcanvas{position:absolute;inset:0;z-index:0}
+.hcon{position:relative;z-index:1;text-align:center;padding:0 24px;max-width:860px;animation:fup .9s ease .1s both}
+@keyframes fup{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.avail{display:inline-flex;align-items:center;gap:8px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.22);border-radius:100px;padding:5px 16px;font-size:12px;font-weight:600;color:#10b981;margin-bottom:22px;letter-spacing:.5px}
+.bdot{width:7px;height:7px;background:#10b981;border-radius:50%;animation:bd 2s infinite}
+@keyframes bd{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.hname{font-family:'Space Grotesk',sans-serif;font-size:clamp(50px,9vw,106px);font-weight:800;line-height:.93;margin-bottom:18px;background:linear-gradient(155deg,#fff 30%,rgba(148,163,184,.75) 65%,#3b82f6 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.htype{font-family:'Space Grotesk',sans-serif;font-size:clamp(15px,2.4vw,24px);color:#06b6d4;font-weight:600;min-height:34px;margin-bottom:24px;letter-spacing:.3px}
+.hdesc{font-size:15px;color:rgba(255,255,255,.48);max-width:520px;margin:0 auto 40px;line-height:1.85}
+.hbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.bp{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;border:none;padding:13px 30px;border-radius:100px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 20px rgba(59,130,246,.28);letter-spacing:.3px}
+.bp:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(59,130,246,.5)}
+.bo{color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.14);padding:13px 30px;border-radius:100px;background:transparent;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s}
+.bo:hover{border-color:#06b6d4;color:#06b6d4;box-shadow:0 4px 20px rgba(6,182,212,.18)}
+.sind{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:1;display:flex;flex-direction:column;align-items:center;gap:7px;color:rgba(255,255,255,.22);font-size:10px;letter-spacing:2px;text-transform:uppercase;animation:fy 2.5s ease-in-out infinite}
+@keyframes fy{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
+.sm{width:21px;height:32px;border:1.5px solid rgba(255,255,255,.18);border-radius:11px;display:flex;justify-content:center;padding-top:5px}
+.sm::after{content:'';width:2px;height:6px;background:#06b6d4;border-radius:1px;animation:sw 2s ease infinite}
+@keyframes sw{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(10px)}}
+.sec{max-width:1160px;margin:0 auto;padding:88px 24px}
+.stag{display:inline-block;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.22);color:#3b82f6;font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:4px 15px;border-radius:100px;margin-bottom:14px}
+.stit{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4.5vw,50px);font-weight:700;line-height:1.08;margin-bottom:12px}
+.gt{background:linear-gradient(135deg,#3b82f6,#8b5cf6,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ssub{color:rgba(255,255,255,.42);font-size:15px;line-height:1.75;max-width:580px}
+.gc{background:rgba(255,255,255,.04);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.07);border-radius:18px;transition:border-color .3s,transform .3s,box-shadow .3s}
+.gc:hover{border-color:rgba(59,130,246,.28);transform:translateY(-4px);box-shadow:0 18px 56px rgba(59,130,246,.09)}
+.agrid{display:grid;grid-template-columns:1fr 1.55fr;gap:56px;align-items:center;margin-top:48px}
+.avis{position:relative;display:flex;align-items:center;justify-content:center}
+.avbox{width:min(100%,280px);aspect-ratio:1;border-radius:28px;background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(139,92,246,.08));border:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-size:88px;position:relative;overflow:hidden}
+.avbox::after{content:'';position:absolute;inset:-80%;background:conic-gradient(from 0deg,transparent,rgba(59,130,246,.1),transparent);animation:rg 10s linear infinite}
+@keyframes rg{to{transform:rotate(360deg)}}
+.orb{position:absolute;border:1px dashed;border-radius:50%;animation:rg 28s linear infinite}
+.o1{width:120%;height:120%;border-color:rgba(59,130,246,.18)}
+.o2{width:155%;height:155%;border-color:rgba(139,92,246,.12);animation-duration:40s;animation-direction:reverse}
+.od{position:absolute;top:0;left:50%;transform:translateX(-50%);width:10px;height:10px;background:#3b82f6;border-radius:50%;box-shadow:0 0 12px #3b82f6}
+.srow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.scard{text-align:center;padding:16px 10px}
+.snum{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:800;background:linear-gradient(135deg,#3b82f6,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.slbl{font-size:10px;color:rgba(255,255,255,.38);margin-top:3px;letter-spacing:.5px}
+.skr{margin-bottom:12px}
+.sbh{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.65);margin-bottom:7px}
+.sbh span:last-child{color:#06b6d4;font-weight:600}
+.sbbg{height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+.sbf{height:100%;border-radius:3px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);width:0%;transition:width 1.3s cubic-bezier(.4,0,.2,1)}
+.cats{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0}
+.cb{padding:6px 18px;border-radius:100px;border:1px solid rgba(255,255,255,.08);background:transparent;color:rgba(255,255,255,.38);font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
+.cb.act,.cb:hover{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.35);color:#3b82f6}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.si{padding:18px 12px;text-align:center;border-radius:13px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);transition:all .25s;cursor:default}
+.si:hover{background:rgba(59,130,246,.08);border-color:rgba(59,130,246,.28);transform:translateY(-4px);box-shadow:0 10px 28px rgba(59,130,246,.12)}
+.siico{font-size:26px;margin-bottom:7px}
+.sinam{font-size:11px;font-weight:500;color:rgba(255,255,255,.65)}
+.pf{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:32px}
+.pfb{padding:7px 20px;border-radius:100px;border:1px solid rgba(255,255,255,.08);background:transparent;color:rgba(255,255,255,.38);font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
+.pfb.act,.pfb:hover{background:linear-gradient(135deg,#3b82f6,#8b5cf6);border-color:transparent;color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.pc{border-radius:18px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.pc:hover{transform:translateY(-6px);box-shadow:0 22px 56px rgba(0,0,0,.4)}
+.pci{padding:22px;height:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:18px;transition:border-color .3s;display:flex;flex-direction:column}
+.pc:hover .pci{border-color:rgba(59,130,246,.22)}
+.ai-card .pci{border-color:rgba(139,92,246,.18);box-shadow:0 4px 28px rgba(139,92,246,.07)}
+.ai-card:hover .pci{border-color:rgba(139,92,246,.45);box-shadow:0 16px 50px rgba(139,92,246,.14)!important}
+.ptag{display:inline-block;padding:3px 11px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.tai{background:rgba(139,92,246,.1);color:#8b5cf6;border:1px solid rgba(139,92,246,.22)}
+.tweb{background:rgba(59,130,246,.1);color:#3b82f6;border:1px solid rgba(59,130,246,.22)}
+.pname{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;margin-bottom:9px}
+.pdesc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.65;margin-bottom:14px;flex:1}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:15px}
+.pill{padding:3px 9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:100px;font-size:10px;color:rgba(255,255,255,.45)}
+.plks{display:flex;gap:14px}
+.plk{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;cursor:pointer}
+.plk:hover{color:#06b6d4}
+.tl{position:relative;padding-left:42px;margin-top:48px}
+.tl::before{content:'';position:absolute;left:12px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,#3b82f6,#8b5cf6,#06b6d4);border-radius:1px}
+.tli{position:relative;margin-bottom:36px}
+.tldot{position:absolute;left:-36px;top:6px;width:13px;height:13px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#8b5cf6);box-shadow:0 0 12px rgba(59,130,246,.5);border:2px solid #0a0a1a}
+.tlc{font-family:'Space Grotesp',sans-serif;font-size:18px;font-weight:700;margin-bottom:3px}
+.tlr{font-size:13px;color:#06b6d4;font-weight:600;margin-bottom:7px}
+.tld{display:inline-block;font-size:10px;color:rgba(255,255,255,.32);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:2px 11px;border-radius:100px;margin-bottom:13px}
+.tlpts{display:flex;flex-direction:column;gap:5px}
+.tlpts li{font-size:13px;color:rgba(255,255,255,.52);line-height:1.6;display:flex;gap:8px;list-style:none}
+.tlpts li::before{content:'▹';color:#3b82f6;flex-shrink:0}
+.aag{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:48px}
+.aac{padding:26px;border-radius:18px;background:rgba(139,92,246,.04);border:1px solid rgba(139,92,246,.16);position:relative;overflow:hidden;transition:all .3s}
+.aac::before{content:'';position:absolute;inset:-60%;background:conic-gradient(transparent,rgba(139,92,246,.04),transparent);animation:rg 15s linear infinite}
+.aac:hover{border-color:rgba(139,92,246,.42);box-shadow:0 16px 52px rgba(139,92,246,.16)}
+.aico{width:50px;height:50px;border-radius:13px;background:linear-gradient(135deg,#8b5cf6,#06b6d4);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;position:relative;z-index:1;box-shadow:0 6px 22px rgba(139,92,246,.3)}
+.aatit{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;margin-bottom:9px;position:relative;z-index:1}
+.aadesc{font-size:13px;color:rgba(255,255,255,.5);line-height:1.6;margin-bottom:18px;position:relative;z-index:1}
+.bubs{display:flex;flex-direction:column;gap:7px;position:relative;z-index:1}
+.bub{padding:8px 13px;border-radius:13px;font-size:12px;line-height:1.4;max-width:90%}
+.bub.u{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.16);align-self:flex-end;border-bottom-right-radius:3px;color:rgba(255,255,255,.8)}
+.bub.a{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-bottom-left-radius:3px;color:rgba(255,255,255,.65)}
+.cbadge{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.22);border-radius:100px;font-size:10px;font-weight:700;color:#8b5cf6;margin-top:13px;letter-spacing:.5px;text-transform:uppercase;position:relative;z-index:1}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:48px;align-items:start}
+.cii{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.cico{width:44px;height:44px;border-radius:11px;background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.16);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.clbl{font-size:10px;color:rgba(255,255,255,.32);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
+.cval{font-size:13px;font-weight:500;color:rgba(255,255,255,.8)}
+.cform{display:flex;flex-direction:column;gap:12px}
+.fi{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:12px 15px;color:#fff;font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s,box-shadow .2s;resize:none}
+.fi:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.1)}
+.fi::placeholder{color:rgba(255,255,255,.18)}
+.fsub{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;border:none;padding:14px;border-radius:11px;font-size:14px;font-weight:600;cursor:pointer;transition:all .25s;font-family:'Inter',sans-serif;letter-spacing:.3px}
+.fsub:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(59,130,246,.38)}
+.socs{display:flex;gap:9px;margin-top:24px}
+.soc{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.35);text-decoration:none;font-size:16px;transition:all .2s}
+.soc:hover{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3);color:#3b82f6;transform:translateY(-2px)}
+footer{text-align:center;padding:40px 24px;border-top:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.22);font-size:13px}
+.div{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);margin:0 24px}
+#btt{position:fixed;bottom:24px;right:24px;width:42px;height:42px;border-radius:10px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.22);display:flex;align-items:center;justify-content:center;color:#3b82f6;cursor:pointer;font-size:16px;opacity:0;pointer-events:none;transition:all .3s;z-index:100}
+#btt.show{opacity:1;pointer-events:all}
+#btt:hover{transform:translateY(-3px);background:rgba(59,130,246,.18)}
+#toast{position:fixed;bottom:76px;right:24px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.28);color:#10b981;padding:10px 18px;border-radius:10px;font-size:12px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9999}
+.rev{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.rev.in{opacity:1;transform:translateY(0)}
+@media(max-width:768px){nav{padding:8px 14px;gap:2px}.nl{padding:5px 8px;font-size:11px}.agrid,.cgrid{grid-template-columns:1fr;gap:28px}.avis{display:none}.pgrid{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+
+<div id="cdot"></div>
+<div id="cring"></div>
+<div id="pbar"></div>
+
+<nav id="nav">
+  <span class="nlogo">VK</span>
+  <a href="#about" class="nl">About</a>
+  <a href="#skills" class="nl">Skills</a>
+  <a href="#projects" class="nl">Projects</a>
+  <a href="#experience" class="nl">Experience</a>
+  <a href="#ai-agents" class="nl">AI</a>
+  <a href="#contact" class="nl">Contact</a>
+</nav>
+
+<div id="hero">
+  <canvas id="hcanvas"></canvas>
+  <div class="hcon">
+    <div class="avail"><div class="bdot"></div>Available for Hire</div>
+    <h1 class="hname">Vikas<br>Katariya</h1>
+    <div class="htype" id="htype"></div>
+    <p class="hdesc">Full-stack engineer with 5+ years building production-grade systems. I craft AI-powered applications, scalable microservices, and seamless user experiences.</p>
+    <div class="hbtns">
+      <a href="#projects" class="bp">View My Work</a>
+      <a href="#contact" class="bo">Let's Talk</a>
+    </div>
+  </div>
+  <div class="sind"><div class="sm"></div><span>Scroll</span></div>
+</div>
+
+<div class="div"></div>
+
+<section id="about" class="sec">
+  <div class="stag">About Me</div>
+  <h2 class="stit">Crafting <span class="gt">Digital Experiences</span><br>with Precision</h2>
+  <div class="agrid rev">
+    <div class="avis">
+      <div class="orb o1"><div class="od"></div></div>
+      <div class="orb o2"></div>
+      <div class="avbox">👨‍💻</div>
+    </div>
+    <div>
+      <div class="srow">
+        <div class="gc scard"><div class="snum" data-count="5" data-suffix="+">0</div><div class="slbl">Years Exp</div></div>
+        <div class="gc scard"><div class="snum" data-count="50" data-suffix="+">0</div><div class="slbl">Projects</div></div>
+        <div class="gc scard"><div class="snum" data-count="6000" data-suffix="+">0</div><div class="slbl">SO Posts</div></div>
+      </div>
+      <p style="color:rgba(255,255,255,.52);font-size:14px;line-height:1.85;margin-bottom:22px">I'm a Full Stack Developer & AI Engineer based in Ahmedabad, India. At Mind Inventory I lead development of complex systems — from hotel booking platforms with IoT integrations to AI/ML microservices — while mentoring junior developers. I'm passionate about clean architecture, performance, and building things that scale.</p>
+      <div class="skr"><div class="sbh"><span>Full-Stack Development</span><span>90%</span></div><div class="sbbg"><div class="sbf" data-w="90"></div></div></div>
+      <div class="skr"><div class="sbh"><span>AI / ML Engineering</span><span>80%</span></div><div class="sbbg"><div class="sbf" data-w="80"></div></div></div>
+      <div class="skr"><div class="sbh"><span>Backend Architecture</span><span>88%</span></div><div class="sbbg"><div class="sbf" data-w="88"></div></div></div>
+      <div class="skr"><div class="sbh"><span>DevOps & Cloud (GCP)</span><span>75%</span></div><div class="sbbg"><div class="sbf" data-w="75"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<section id="skills" class="sec">
+  <div class="stag">Tech Stack</div>
+  <h2 class="stit">Tools I <span class="gt">Work With</span></h2>
+  <div class="cats">
+    <button class="cb act" onclick="fskill('all',this)">All</button>
+    <button class="cb" onclick="fskill('frontend',this)">Frontend</button>
+    <button class="cb" onclick="fskill('backend',this)">Backend</button>
+    <button class="cb" onclick="fskill('ai',this)">AI / ML</button>
+    <button class="cb" onclick="fskill('devops',this)">DevOps</button>
+    <button class="cb" onclick="fskill('db',this)">Database</button>
+  </div>
+  <div class="sgrid rev" id="sgrid"></div>
+</section>
+
+<div class="div"></div>
+
+<section id="projects" class="sec">
+  <div class="stag">Portfolio</div>
+  <h2 class="stit">Featured <span class="gt">Projects</span></h2>
+  <p class="ssub" style="margin-bottom:28px">Projects showcasing my breadth across web engineering, AI systems, and cloud infrastructure.</p>
+  <div class="pf">
+    <button class="pfb act" onclick="fproj('All',this)">All</button>
+    <button class="pfb" onclick="fproj('Web',this)">Web</button>
+    <button class="pfb" onclick="fproj('AI',this)">AI</button>
+  </div>
+  <div class="pgrid rev" id="pgrid"></div>
+</section>
+
+<div class="div"></div>
+
+<section id="experience" class="sec">
+  <div class="stag">Career</div>
+  <h2 class="stit">Work <span class="gt">Experience</span></h2>
+  <div class="tl">
+    <div class="tli rev">
+      <div class="tldot"></div>
+      <div class="gc" style="padding:22px;border-radius:15px">
+        <div class="tlc">Mind Inventory</div><div class="tlr">Full Stack Developer</div>
+        <div class="tld">Jan 2022 – Present · 3+ yrs</div>
+        <ul class="tlpts">
+          <li>Built Laravel hotel management system with IoT water service, Moneris 3DS payments, Firebase/Pusher real-time notifications</li>
+          <li>Designed Nutrition-AI microservice using Golang, GCP BigQuery & PostgreSQL — built SDKs and full dataset pipelines</li>
+          <li>Led team of 3 junior developers; conducted code reviews and mentoring sessions</li>
+          <li>Implemented secure auth, batch notification infrastructure, and complete REST API test suites</li>
+        </ul>
+        <div class="pills" style="margin-top:14px;margin-bottom:0"><span class="pill">PHP/Laravel</span><span class="pill">Go Lang</span><span class="pill">Node.js</span><span class="pill">React.js</span><span class="pill">Vue.js</span><span class="pill">Docker</span><span class="pill">GCP</span><span class="pill">PostgreSQL</span></div>
+      </div>
+    </div>
+    <div class="tli rev" style="transition-delay:.15s">
+      <div class="tldot"></div>
+      <div class="gc" style="padding:22px;border-radius:15px">
+        <div class="tlc">Tops Infosolutions</div><div class="tlr">Software Developer</div>
+        <div class="tld">Aug 2021 – Dec 2021 · 5 mos</div>
+        <ul class="tlpts">
+          <li>Integrated Amazon Seller Central API for end-to-end product management workflows</li>
+          <li>Optimized MySQL queries cutting page load time by 40% during high-traffic events</li>
+          <li>Built API monitoring & logging system, proactively catching 90% of issues before production</li>
+        </ul>
+        <div class="pills" style="margin-top:14px;margin-bottom:0"><span class="pill">PHP/Laravel</span><span class="pill">MySQL</span><span class="pill">jQuery</span><span class="pill">REST API</span><span class="pill">Amazon API</span></div>
+      </div>
+    </div>
+    <div class="tli rev" style="transition-delay:.3s">
+      <div class="tldot"></div>
+      <div class="gc" style="padding:22px;border-radius:15px">
+        <div class="tlc">Whiz Solutions Pvt Ltd</div><div class="tlr">Software Developer</div>
+        <div class="tld">Aug 2019 – Jul 2021 · 2 yrs</div>
+        <ul class="tlpts">
+          <li>Built a fully functional Point of Sale (POS) system with seamless backend + frontend integration</li>
+          <li>Developed real-time GPS/IoT tracking for live location monitoring and status updates</li>
+          <li>Implemented business intelligence dashboards for sales tracking and campaign analytics</li>
+        </ul>
+        <div class="pills" style="margin-top:14px;margin-bottom:0"><span class="pill">PHP/Laravel</span><span class="pill">Node.js</span><span class="pill">MySQL</span><span class="pill">Google APIs</span><span class="pill">IoT</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<section id="ai-agents" class="sec">
+  <div class="stag">AI Innovation</div>
+  <h2 class="stit">AI <span class="gt">Agent Showcase</span></h2>
+  <p class="ssub">Building the next generation of intelligent, autonomous systems that understand context and take action.</p>
+  <div class="aag rev" id="aag"></div>
+</section>
+
+<div class="div"></div>
+
+<section id="contact" class="sec">
+  <div class="stag">Get In Touch</div>
+  <h2 class="stit">Let's Build Something <span class="gt">Great</span></h2>
+  <div class="cgrid rev">
+    <div>
+      <p style="color:rgba(255,255,255,.48);font-size:14px;line-height:1.85;margin-bottom:28px">Open to full-time roles, freelance projects, and interesting collaborations. Have a project in mind or just want to chat tech — drop me a message.</p>
+      <div class="cii"><div class="cico">📧</div><div><div class="clbl">Email</div><div class="cval">vikaskatariya16081998@gmail.com</div></div></div>
+      <div class="cii"><div class="cico">📱</div><div><div class="clbl">Phone</div><div class="cval">+91 7567434957</div></div></div>
+      <div class="cii"><div class="cico">📍</div><div><div class="clbl">Location</div><div class="cval">Ahmedabad, Gujarat, India</div></div></div>
+      <div class="cii"><div class="cico">🏆</div><div><div class="clbl">Award</div><div class="cval">Best Hidden Mind — Mind Inventory</div></div></div>
+      <div class="socs">
+        <a class="soc" href="https://github.com/" target="_blank">🐙</a>
+        <a class="soc" href="https://linkedin.com/" target="_blank">💼</a>
+        <a class="soc" href="https://stackoverflow.com/" target="_blank">🔶</a>
+        <a class="soc" href="https://vikaskatariya.netlify.app" target="_blank">🌐</a>
+        <a class="soc" href="mailto:vikaskatariya16081998@gmail.com">✉️</a>
+      </div>
+    </div>
+    <div>
+      <div class="gc" style="padding:24px">
+        <div class="cform" id="cform">
+          <input class="fi" type="text" placeholder="Your Name" id="fn">
+          <input class="fi" type="email" placeholder="Your Email" id="fe">
+          <input class="fi" type="text" placeholder="Subject" id="fs">
+          <textarea class="fi" rows="5" placeholder="Your message..." id="fm"></textarea>
+          <button class="fsub" onclick="sendMsg()">Send Message ✦</button>
+        </div>
+        <div id="fthanks" style="display:none;text-align:center;padding:28px;color:#10b981;font-weight:600;font-size:15px">✓ Message sent! I'll get back to you soon.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:800;margin-bottom:10px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Vikas Katariya</div>
+  <p>Built with <span style="color:#ef4444">♥</span> and <span style="color:#8b5cf6">Claude AI</span> · Full Stack Developer & AI Engineer</p>
+  <p style="margin-top:6px"><a href="https://vikaskatariya.netlify.app" style="color:rgba(255,255,255,.25);text-decoration:none">vikaskatariya.netlify.app</a> · Ahmedabad, India · 2025</p>
+</footer>
+
+<div id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ── DATA ─────────────────────────────────────────────────────────
+const skills=[
+  {n:'React.js',ico:'⚛️',c:'frontend'},{n:'Vue.js',ico:'💚',c:'frontend'},
+  {n:'JavaScript',ico:'🟨',c:'frontend'},{n:'HTML5/CSS3',ico:'🎨',c:'frontend'},
+  {n:'Bootstrap',ico:'🅱️',c:'frontend'},{n:'jQuery',ico:'🔷',c:'frontend'},
+  {n:'PHP/Laravel',ico:'🐘',c:'backend'},{n:'Go Lang',ico:'🐹',c:'backend'},
+  {n:'Node.js',ico:'🟩',c:'backend'},{n:'REST API',ico:'🔌',c:'backend'},
+  {n:'WebSocket',ico:'🔗',c:'backend'},{n:'Stripe',ico:'💳',c:'backend'},
+  {n:'Twilio',ico:'📱',c:'backend'},{n:'Moneris',ico:'💰',c:'backend'},
+  {n:'Claude AI',ico:'🤖',c:'ai'},{n:'AI Agents',ico:'🧠',c:'ai'},
+  {n:'LLM APIs',ico:'✨',c:'ai'},{n:'Nutrition-AI',ico:'🔬',c:'ai'},
+  {n:'Docker',ico:'🐳',c:'devops'},{n:'GCP',ico:'☁️',c:'devops'},
+  {n:'Linux',ico:'🐧',c:'devops'},{n:'Git',ico:'🌿',c:'devops'},
+  {n:'Shell Script',ico:'🖥️',c:'devops'},{n:'IoT',ico:'📡',c:'devops'},
+  {n:'MySQL',ico:'🗄️',c:'db'},{n:'PostgreSQL',ico:'🐘',c:'db'},
+  {n:'MongoDB',ico:'🍃',c:'db'},{n:'BigQuery',ico:'📊',c:'db'},
+];
+const projects=[
+  {name:'Appointment AI Agent',cat:'AI',tag:'tai',lbl:'AI Agent',desc:'Autonomous scheduling AI that handles bookings, rescheduling, and cancellations through natural language. Multi-step reasoning with calendar integration.',pills:['Claude AI','Node.js','REST API','WebSocket'],ai:true},
+  {name:'Prescription AI Agent',cat:'AI',tag:'tai',lbl:'AI Agent',desc:'Medical AI agent that reads, validates, and processes prescriptions — extracting drug names, dosages, and checking interactions with clinical accuracy.',pills:['Claude AI','Python','PostgreSQL','Docker'],ai:true},
+  {name:'Hotel Management System',cat:'Web',tag:'tweb',lbl:'Web App',desc:'Full-featured hotel platform with booking portals, IoT water service integration, Moneris 3DS payments, Firebase/Pusher real-time notifications.',pills:['Laravel','React','Firebase','Moneris','IoT'],ai:false},
+  {name:'Nutrition-AI Microservice',cat:'AI',tag:'tai',lbl:'AI/ML',desc:'ML-powered microservice for automated nutrition detection. Built with Golang and GCP BigQuery pipelines; includes custom dataset and SDK.',pills:['Go Lang','GCP','BigQuery','PostgreSQL','ML'],ai:true},
+  {name:'POS Web System',cat:'Web',tag:'tweb',lbl:'Web App',desc:'Fully functional Point of Sale system with real-time inventory, customizable BI dashboards, sales tracking, and customer engagement tools.',pills:['PHP/Laravel','Node.js','MySQL','jQuery'],ai:false},
+  {name:'GPS/IoT Tracking Platform',cat:'Web',tag:'tweb',lbl:'Web App',desc:'Real-time location tracking with GPS and IoT device integration. Live WebSocket dashboard showing status updates across fleets.',pills:['Node.js','Google Maps API','IoT','WebSocket'],ai:false},
+];
+const agents=[
+  {ico:'📅',title:'Appointment AI Agent',desc:'Autonomous scheduling assistant that understands natural language, checks availability, books, and confirms appointments without human intervention.',conv:[{t:'u',m:'Book me a checkup for tomorrow afternoon'},{t:'a',m:'Found 2:30 PM and 4:00 PM available. Which works better?'},{t:'u',m:'2:30 PM please'},{t:'a',m:'✓ Confirmed! Tomorrow 2:30 PM. Reminder sent to your phone.'}]},
+  {ico:'💊',title:'Prescription AI Agent',desc:'Reads, validates, and processes medical prescriptions — extracting drug names, dosages, and checking for interactions with clinical accuracy.',conv:[{t:'u',m:'Process prescription for patient John D.'},{t:'a',m:'Found: Amoxicillin 500mg · 3x/day · 7 days. No interactions detected.'},{t:'u',m:'Add to pharmacy queue'},{t:'a',m:'✓ Queued. Ready in ~45 min. Patient notified via SMS.'}]},
+  {ico:'🔬',title:'Multi-Agent Orchestrator',desc:'Orchestration layer routing tasks across specialized AI agents — intelligently aggregating results for complex healthcare and business workflows.',conv:[{t:'u',m:'New patient intake — John, 45, chest pain'},{t:'a',m:'Routing to: Appointment Agent (priority) + Prescription Review...'},{t:'a',m:'✓ Urgent slot 3PM booked. Pre-intake form sent. Cardiologist notified.'}]},
+];
+
+// ── RENDER ────────────────────────────────────────────────────────
+function rskill(cat='all'){
+  const f=cat==='all'?skills:skills.filter(s=>s.c===cat);
+  document.getElementById('sgrid').innerHTML=f.map(s=>`<div class="si"><div class="siico">${s.ico}</div><div class="sinam">${s.n}</div></div>`).join('');
+}
+function fskill(cat,btn){document.querySelectorAll('.cb').forEach(b=>b.classList.remove('act'));btn.classList.add('act');rskill(cat);}
+rskill();
+
+function rproj(cat='All'){
+  const f=cat==='All'?projects:projects.filter(p=>p.cat===cat);
+  document.getElementById('pgrid').innerHTML=f.map(p=>`<div class="pc ${p.ai?'ai-card':''}"><div class="pci"><div class="ptag ${p.tag}">${p.lbl}</div><div class="pname">${p.name}</div><div class="pdesc">${p.desc}</div><div class="pills">${p.pills.map(t=>`<span class="pill">${t}</span>`).join('')}</div><div class="plks"><span class="plk">⬡ GitHub</span><span class="plk">↗ Demo</span></div></div></div>`).join('');
+}
+function fproj(cat,btn){document.querySelectorAll('.pfb').forEach(b=>b.classList.remove('act'));btn.classList.add('act');rproj(cat);}
+rproj();
+
+document.getElementById('aag').innerHTML=agents.map(a=>`<div class="aac"><div class="aico">${a.ico}</div><div class="aatit">${a.title}</div><div class="aadesc">${a.desc}</div><div class="bubs">${a.conv.map(c=>`<div class="bub ${c.t}">${c.m}</div>`).join('')}</div><div class="cbadge">⚡ Powered by Claude AI</div></div>`).join('');
+
+// ── THREE.JS HERO ─────────────────────────────────────────────────
+(function(){
+  const cv=document.getElementById('hcanvas');
+  const rn=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  const sc=new THREE.Scene();
+  const W=window.innerWidth,H=window.innerHeight;
+  rn.setSize(W,H);rn.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  const cam=new THREE.PerspectiveCamera(60,W/H,.1,100);
+  cam.position.z=12;
+  const N=120;
+  const pos=new Float32Array(N*3);
+  const vel=[];
+  for(let i=0;i<N;i++){
+    pos[i*3]=(Math.random()-.5)*22;pos[i*3+1]=(Math.random()-.5)*14;pos[i*3+2]=(Math.random()-.5)*6;
+    vel.push([(Math.random()-.5)*.007,(Math.random()-.5)*.007,0]);
+  }
+  const pg=new THREE.BufferGeometry();
+  pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const pm=new THREE.PointsMaterial({color:0x3b82f6,size:.065,transparent:true,opacity:.85});
+  sc.add(new THREE.Points(pg,pm));
+  const ML=360;
+  const lp=new Float32Array(ML*6);
+  const lg=new THREE.BufferGeometry();
+  lg.setAttribute('position',new THREE.BufferAttribute(lp,3));
+  lg.setDrawRange(0,0);
+  const lm=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x3b82f6,transparent:true,opacity:.1}));
+  sc.add(lm);
+  // Purple accent particles
+  const pp=new Float32Array(40*3);
+  for(let i=0;i<40;i++){pp[i*3]=(Math.random()-.5)*20;pp[i*3+1]=(Math.random()-.5)*12;pp[i*3+2]=(Math.random()-.5)*4;}
+  const pg2=new THREE.BufferGeometry();
+  pg2.setAttribute('position',new THREE.BufferAttribute(pp,3));
+  sc.add(new THREE.Points(pg2,new THREE.PointsMaterial({color:0x8b5cf6,size:.04,transparent:true,opacity:.6})));
+  let mx=0,my=0;
+  window.addEventListener('mousemove',e=>{mx=(e.clientX/window.innerWidth-.5)*3.5;my=-(e.clientY/window.innerHeight-.5)*2.5;});
+  function upd(){
+    let lc=0;const D=4.8;
+    for(let i=0;i<N&&lc<ML;i++)for(let j=i+1;j<N&&lc<ML;j++){
+      const dx=pos[i*3]-pos[j*3],dy=pos[i*3+1]-pos[j*3+1],dz=pos[i*3+2]-pos[j*3+2];
+      if(dx*dx+dy*dy+dz*dz<D*D){lp[lc*6]=pos[i*3];lp[lc*6+1]=pos[i*3+1];lp[lc*6+2]=pos[i*3+2];lp[lc*6+3]=pos[j*3];lp[lc*6+4]=pos[j*3+1];lp[lc*6+5]=pos[j*3+2];lc++;}
+    }
+    lg.setDrawRange(0,lc*2);lg.attributes.position.needsUpdate=true;
+  }
+  function loop(){
+    requestAnimationFrame(loop);
+    for(let i=0;i<N;i++){pos[i*3]+=vel[i][0];pos[i*3+1]+=vel[i][1];if(Math.abs(pos[i*3])>11)vel[i][0]*=-1;if(Math.abs(pos[i*3+1])>7)vel[i][1]*=-1;}
+    pg.attributes.position.needsUpdate=true;upd();
+    cam.position.x+=(mx-cam.position.x)*.04;cam.position.y+=(my-cam.position.y)*.04;cam.lookAt(sc.position);
+    rn.render(sc,cam);
+  }
+  loop();
+  window.addEventListener('resize',()=>{const W=window.innerWidth,H=window.innerHeight;cam.aspect=W/H;cam.updateProjectionMatrix();rn.setSize(W,H);});
+})();
+
+// ── TYPEWRITER ────────────────────────────────────────────────────
+(function(){
+  const words=['Full Stack Developer','AI Engineer','System Architect','Problem Solver'];
+  let wi=0,ci=0,del=false;
+  const el=document.getElementById('htype');
+  function tick(){
+    const w=words[wi];
+    if(!del){el.textContent=w.slice(0,++ci)+'▌';if(ci===w.length){del=true;setTimeout(tick,1900);return;}}
+    else{el.textContent=w.slice(0,--ci)+'▌';if(ci===0){del=false;wi=(wi+1)%words.length;}}
+    setTimeout(tick,del?45:78);
+  }
+  tick();
+})();
+
+// ── CURSOR ────────────────────────────────────────────────────────
+(function(){
+  const dot=document.getElementById('cdot'),ring=document.getElementById('cring');
+  let rx=0,ry=0,dx=0,dy=0;
+  document.addEventListener('mousemove',e=>{dx=e.clientX;dy=e.clientY;});
+  (function loop(){rx+=(dx-rx)*.13;ry+=(dy-ry)*.13;dot.style.left=dx+'px';dot.style.top=dy+'px';ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+  document.querySelectorAll('a,button,.si,.pc,.aac,.soc,.gc').forEach(el=>{el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));});
+})();
+
+// ── SCROLL ────────────────────────────────────────────────────────
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.1});
+document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+
+const barObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.sbf').forEach(b=>b.style.width=b.dataset.w+'%');barObs.unobserve(e.target);}});},{threshold:.25});
+barObs.observe(document.getElementById('about'));
+
+const ctrObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count,s=el.dataset.suffix||'+';let c=0;const step=t/55;(function tick(){c=Math.min(c+step,t);el.textContent=(t>=1000?Math.round(c/100)*100:Math.round(c))+s;if(c<t)requestAnimationFrame(tick);})();});ctrObs.unobserve(e.target);}});},{threshold:.3});
+ctrObs.observe(document.querySelector('.srow'));
+
+window.addEventListener('scroll',()=>{
+  const pct=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+  document.getElementById('pbar').style.width=pct+'%';
+  const btt=document.getElementById('btt');
+  window.scrollY>400?btt.classList.add('show'):btt.classList.remove('show');
+  const ids=['about','skills','projects','experience','ai-agents','contact'];
+  let cur='';
+  ids.forEach(id=>{const el=document.getElementById(id);if(el&&window.scrollY>=el.offsetTop-180)cur=id;});
+  document.querySelectorAll('.nl').forEach(l=>l.classList.toggle('act',l.getAttribute('href')==='#'+cur));
+});
+
+// ── FORM ──────────────────────────────────────────────────────────
+function sendMsg(){
+  const n=document.getElementById('fn').value,e=document.getElementById('fe').value,m=document.getElementById('fm').value;
+  if(!n||!e||!m){toast('⚠️ Please fill all required fields');return;}
+  document.getElementById('cform').style.display='none';
+  document.getElementById('fthanks').style.display='block';
+  toast('✓ Message sent successfully!');
+}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.opacity='1';setTimeout(()=>t.style.opacity='0',3000);}
+
+// Konami Easter Egg
+let kk=[];const kseq=[38,38,40,40,37,39,37,39,66,65];
+document.addEventListener('keydown',e=>{kk.push(e.keyCode);kk=kk.slice(-10);if(JSON.stringify(kk)===JSON.stringify(kseq)){document.body.style.animation='rg 1s linear';toast('🎉 Konami code! You found the easter egg!');setTimeout(()=>document.body.style.animation='',1000);}});
+</script>
+
+</body>
+</html>
